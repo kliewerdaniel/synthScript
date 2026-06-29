@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://specweave.dev/schemas/graph_edge.json",
+  "title": "GraphEdge",
+  "description": "A typed, directed relationship between two graph nodes in the SpecWeave knowledge graph",
+  "type": "object",
+  "required": ["id", "type", "source_id", "target_id", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique identifier"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "depends_on", "implements", "references",
+        "generated_from", "assigned_to", "reviewed_by",
+        "blocks", "contains", "extends", "updates"
+      ],
+      "description": "Relationship type"
+    },
+    "source_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Source node ID"
+    },
+    "target_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Target node ID"
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Strength or confidence of the relationship"
+    },
+    "properties": {
+      "type": "object",
+      "description": "Relationship-specific metadata",
+      "additionalProperties": true
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing revision number"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "deleted_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Soft-delete timestamp, or null"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://specweave.dev/schemas/artifact.json",
+  "title": "Artifact",
+  "description": "A file or document produced by task execution in the SpecWeave AgentRQ system",
+  "type": "object",
+  "required": ["id", "task_id", "file_path", "format", "content", "hash", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier"
+    },
+    "task_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Source task ID"
+    },
+    "file_path": {
+      "type": "string",
+      "description": "Path in the repository"
+    },
+    "format": {
+      "type": "string",
+      "description": "File format (markdown, json, yaml, python, etc.)"
+    },
+    "content": {
+      "type": "string",
+      "description": "File content"
+    },
+    "hash": {
+      "type": "string",
+      "description": "Content hash for change detection"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Agent, timestamp, model used, execution log reference",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    }
+  },
+  "additionalProperties": false
+}

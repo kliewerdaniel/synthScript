@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specweave-agentrq"
+version = "0.1.0"
+description = "Knowledge-graph-driven specification execution engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "SpecWeave Team"},
+]
+
+dependencies = [
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "python-frontmatter>=1.0",
+    "httpx>=0.25",
+]
+
+[project.scripts]
+specweave = "src.cli.main:cli"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml", "*.yml"]

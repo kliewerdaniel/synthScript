@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://specweave.dev/schemas/graph_node.json",
+  "title": "GraphNode",
+  "description": "A single node in the SpecWeave knowledge graph",
+  "type": "object",
+  "required": ["id", "type", "label", "revision", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique identifier"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Book", "Blog", "Repository", "Application",
+        "Specification", "Requirement", "Task", "Feature",
+        "Bug", "Research", "Concept", "Persona",
+        "Workspace", "Agent", "Document"
+      ],
+      "description": "Node type"
+    },
+    "label": {
+      "type": "string",
+      "description": "Human-readable name"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing revision number"
+    },
+    "previous_revision": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "ID of the previous revision, or null"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modification timestamp"
+    },
+    "deleted_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Soft-delete timestamp, or null"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs for extensibility",
+      "additionalProperties": true
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Free-form tag list"
+    },
+    "properties": {
+      "type": "object",
+      "description": "Type-specific fields (varies by node type)",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

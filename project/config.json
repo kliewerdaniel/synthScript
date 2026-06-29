@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "project_name": "SpecWeave AgentRQ",
+  "default_workspace": {
+    "name": "default",
+    "execution_strategy": "dependency-graph",
+    "max_concurrent_tasks": 4,
+    "default_max_retries": 3,
+    "default_timeout_seconds": 600,
+    "require_human_approval": true,
+    "auto_merge": false,
+    "llm_provider": "ollama",
+    "graph_backend": "json"
+  },
+  "agents": {},
+  "plugins": {
+    "llm": {"name": "llm-ollama", "config": {"model": "llama3"}},
+    "graph": {"name": "graph-json", "config": {"path": "knowledge/graph"}},
+    "vector": {"name": "vector-memory", "config": {}},
+    "embeddings": {"name": "embed-ollama", "config": {"model": "nomic-embed-text"}},
+    "docs": {"name": "docgen-markdown", "config": {"site_name": "SpecWeave AgentRQ"}}
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://specweave.dev/schemas/task.json",
+  "title": "Task",
+  "description": "A single unit of executable work in the SpecWeave AgentRQ system",
+  "type": "object",
+  "required": ["id", "title", "description", "type", "status", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique identifier"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short human-readable name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the work to be done"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["feature", "bugfix", "research", "documentation", "review", "chore"],
+      "description": "Category of task"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending", "assigned", "in_progress", "review",
+        "changes_requested", "approved", "rejected",
+        "merged", "published"
+      ],
+      "description": "Current lifecycle status"
+    },
+    "assignee": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "Agent or Persona node ID assigned to this task"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "Task IDs that must be completed before this task starts"
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Pass/fail conditions for review"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "Document node IDs produced by this task"
+    },
+    "requirement_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "Source Requirement node ID"
+    },
+    "milestone": {
+      "type": ["string", "null"],
+      "description": "Milestone identifier"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"],
+      "description": "Task priority level"
+    },
+    "execution_attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of times execution has been attempted"
+    },
+    "max_retries": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum allowed retries"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Max wall-clock time for execution in seconds"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modification timestamp"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs for extensibility",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
